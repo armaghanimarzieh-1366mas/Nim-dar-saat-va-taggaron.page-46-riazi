@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماجراجویی در سرزمین ریاضی</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;font-size:18px;color:#1f2d5c;background:radial-gradient(circle at 15% 10%,#fff6 0 90px,#0000 91px),radial-gradient(circle at 85% 18%,#fff6 0 60px,#0000 61px),linear-gradient(#6fcdff,#d6f2ff 55%,#a9e88f);background-attachment:fixed}
+#app{max-width:860px;margin:0 auto;padding:12px}
+#top{display:none;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 6px 0 #0002;margin-bottom:12px}
+#top .bar{flex:1;height:16px;background:#e3ecff;border-radius:9px;overflow:hidden}
+#top .bar i{display:block;height:100%;width:0;background:linear-gradient(#ffd54f,#ff9800);border-radius:9px;transition:width .4s}
+#top b{white-space:nowrap}
+.card{background:#fff;border-radius:28px;padding:20px;box-shadow:0 10px 0 #0002,0 18px 30px #0002;text-align:center;position:relative}
+h1{margin:6px 0;font-size:clamp(26px,6vw,40px);color:#e8590c;text-shadow:0 3px 0 #ffd8a8}
+h2{margin:8px 0 12px;font-size:clamp(20px,4.6vw,28px)}
+.guide{font-size:64px;animation:bob 2s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.btn{font:inherit;font-weight:700;font-size:20px;color:#fff;border:0;border-radius:20px;padding:12px 26px;margin:6px;cursor:pointer;background:linear-gradient(#ffa94d,#f76707);box-shadow:0 6px 0 #b34700,0 10px 14px #0003;min-height:50px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b34700}
+.btn.b{background:linear-gradient(#5aa9ff,#1c6fe0);box-shadow:0 6px 0 #0f4aa0,0 10px 14px #0003}
+.btn.g{background:linear-gradient(#69db7c,#2f9e44);box-shadow:0 6px 0 #1b6b2c,0 10px 14px #0003}
+.btn:disabled{opacity:.5}
+input{font:inherit;font-size:22px;padding:12px;border-radius:16px;border:3px solid #74c0fc;text-align:center;width:min(320px,90%);margin:8px}
+.teacher{display:inline-block;margin:6px;padding:6px 18px;border-radius:14px;background:#fff3bf;box-shadow:0 4px 0 #e0b400;font-weight:700}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:14px 0}
+.mission{font:inherit;color:#fff;border:0;border-radius:26px;padding:20px 12px;cursor:pointer;box-shadow:0 8px 0 #0004,0 14px 20px #0003}
+.mission:active{transform:translateY(5px)}
+.mission .e{font-size:56px}.mission b{display:block;font-size:24px}.mission small{font-size:16px}
+.m1{background:linear-gradient(#b197fc,#7048e8)}.m2{background:linear-gradient(#38d9a9,#0ca678)}
+.show{margin:6px 0}
+svg{filter:drop-shadow(0 4px 3px #0003);max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:10px 0}
+.opts.big{grid-template-columns:1fr 1fr;max-width:420px;margin:10px auto}
+.opt{font:inherit;font-weight:700;font-size:26px;background:linear-gradient(#fff,#e7f0ff);border:3px solid #a5c4ff;border-radius:20px;padding:8px;cursor:pointer;box-shadow:0 5px 0 #8fb0f0;color:#1f2d5c;display:flex;justify-content:center;align-items:center}
+.opt:active{transform:translateY(3px)}
+.opt.good{background:#b2f2bb;border-color:#2f9e44;box-shadow:0 5px 0 #2f9e44;animation:pop .5s}
+.opt.bad{background:#ffc9c9;border-color:#e03131;opacity:.6;box-shadow:none}
+.opt.sel{border-color:#f76707;background:#fff0d9}
+.opt:disabled:not(.bad){opacity:.9}
+.t{direction:ltr;unicode-bidi:isolate;font-size:30px}
+@keyframes pop{50%{transform:scale(1.12)}}
+#fb{min-height:60px;margin-top:10px;font-weight:700;font-size:20px}
+.ok{color:#2b8a3e;font-size:26px;animation:pop .6s}.hint{color:#b34700;background:#fff3bf;border-radius:16px;padding:8px 14px;display:inline-block}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match>div{display:grid;gap:10px}.m{padding:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);direction:ltr;width:min(330px,92%);margin:10px auto;border:3px solid #33415c}
+.grid div{aspect-ratio:1;border:1px solid #bcc8dd;background:#f4f8ff;cursor:pointer}
+.grid div[data-c="2"]{border-right:4px dashed #e53935}
+.grid div.on{background:#ff7aa2;cursor:default}.grid div.me{background:#ff7aa2}
+#ck{touch-action:none;cursor:grab;width:min(320px,90%)}
+.pop{position:fixed;top:-30px;font-size:30px;pointer-events:none;animation:fall 1.6s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.stars{font-size:34px;letter-spacing:2px;margin:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.card{background:linear-gradient(#fff,#f3f9ff);border:4px solid #fff}
+.show{background:radial-gradient(#fff,#dcecff);border-radius:24px;padding:10px;box-shadow:inset 0 4px 10px #0002}
+.opt{background:linear-gradient(#fff,#d9e7ff)}
+.gd{display:flex;align-items:center;gap:10px;text-align:right}.bub{background:#fff7d6;border:3px solid #ffd43b;border-radius:20px;padding:8px 14px;font-size:17px;font-weight:700;box-shadow:0 4px 0 #e0b400}
+.btn::after,.mission::after{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(#fff7,#fff0);border-radius:inherit;pointer-events:none}.btn,.mission{position:relative;overflow:hidden}
+.grid div.k{background:#e1ecff}
+.grid div.on,.grid div.me{background:var(--cc);box-shadow:inset 0 -5px 0 #0003,inset 0 4px 0 #fff6}
+.grid div.axv{border-right:4px dashed #e53935}.grid div.axh{border-bottom:4px dashed #e53935}
+</style></head><body>
+<div id="app">
+<div id="top"><span class="guide" style="font-size:34px;animation:none">🦉</span><div class="bar"><i id="pb"></i></div><b id="pt"></b><b id="st"></b></div>
+<div id="main"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[Math.random()*a.length|0];
+let name='',done={},M,qs,qi,score,tries,AC;
+function tone(f,d,s=0,t='sine'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+s);o.stop(AC.currentTime+s+d)}catch(e){}}
+const sndOk=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.14,i*.1)),sndBad=()=>tone(210,.25,0,'triangle');
+function boom(){for(let i=0;i<26;i++){const s=document.createElement('span');s.className='pop';s.textContent=pick(['⭐','🎉','✨','🌟']);s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}}
+/* ---------- shapes (right half; axis at x=0) ---------- */
+const SH={house:[[0,5],[46,42],[46,95],[0,95]],heart:[[0,30],[10,12],[28,8],[42,22],[40,46],[0,95]],star:[[0,4],[12,36],[46,38],[20,58],[30,94],[0,74]],wing:[[0,38],[22,6],[46,12],[44,42],[26,52],[42,78],[30,94],[0,72]],arrow:[[0,4],[38,42],[16,42],[16,96],[0,96]],fish:[[0,6],[20,14],[40,35],[44,62],[30,72],[46,96],[22,88],[0,84]],tree:[[0,4],[26,34],[14,34],[38,64],[18,64],[18,96],[0,96]]};
+const GR={house:['#ffb199','#f4511e'],heart:['#ff8fb8','#d81b60'],star:['#fff176','#f9a825'],wing:['#b39ddb','#5e35b1'],arrow:['#80cbc4','#00897b'],fish:['#81d4fa','#0288d1'],tree:['#a5d6a7','#2e7d32']};
+const COL={};let DEFS='<radialGradient id="rf"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#dcebff"/></radialGradient><linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe082"/><stop offset="1" stop-color="#ef6c00"/></linearGradient>';
+for(const k in GR){COL[k]=`url(#g-${k})`;DEFS+=`<linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${GR[k][0]}"/><stop offset="1" stop-color="${GR[k][1]}"/></linearGradient>`}
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute"><defs>${DEFS}</defs></svg>`);
+const mir=p=>p.map(([x,y])=>[-x,y]),skew=p=>p.map(([x,y])=>[-x,Math.min(102,y+x*.5)]);
+const P=(p,c)=>{const f=a=>a.map(q=>q.map(v=>+v.toFixed(1)).join(',')).join(' '),cx=p.reduce((t,q)=>t+q[0],0)/p.length,cy=p.reduce((t,q)=>t+q[1],0)/p.length,i=p.map(([x,y])=>[cx+(x-cx)*.55,cy+(y-cy)*.55]);return`<polygon points="${f(p)}" fill="${c}" stroke="#2b3a67" stroke-width="3" stroke-linejoin="round"/><polygon points="${f(i)}" fill="#fff" opacity=".28"/>`};
+const AX='<line x1="0" y1="-4" x2="0" y2="104" stroke="#e53935" stroke-width="2.5" stroke-dasharray="5 4"/>';
+const fig=(s,w=150,hz)=>`<svg viewBox="-58 -8 116 116" width="${w}" height="${w}"><g${hz?' transform="rotate(-90 0 50)"':''}>${s}</g></svg>`;
+const KS=Object.keys(SH),HT=['خط قرمز مثل آینه است. نیمه‌ی دیگر باید دقیقاً قرینه‌ی این نیمه باشد.','شکل را از روی خط تا کن؛ دو نیمه باید کاملاً روی هم بیفتند.'];
+const sA=hz=>{const k=pick(KS),h=SH[k],c=COL[k],f=(l,v)=>({h:fig(AX+P(h,c)+P(l,c),120,hz),ok:v});
+ const o=sh([f(mir(h),1),f(h.map(([x,y])=>[-x,100-y]),0),f(h.map(([x,y])=>[x-52,y]),0),f(h.map(([x,y])=>[-x*.55,y]),0)]);
+ return{q:hz?'نیمه‌ی پایین شکل کدام است؟':'نیمه‌ی سمت چپ شکل کدام است؟',show:fig(AX+P(h,c),170,hz),opts:o,hint:HT[0]}};
+const sB=hz=>{const ks=sh(KS).slice(0,4),s=Math.random()*4|0;
+ return{q:hz?'کدام شکل خط تقارن افقی دارد؟':'کدام شکل تقارن دارد؟',opts:ks.map((k,i)=>{const h=SH[k];return{h:fig(P(h,COL[k])+P(i==s?mir(h):skew(h),COL[k]),120,hz),ok:i==s}}),hint:HT[1]}};
+const sD=()=>{const hz=Math.random()<.5,k=pick(KS),h=SH[k],y=Math.random()<.5;
+ return{q:'آیا این شکل خط تقارن دارد؟',show:fig(P(h,COL[k])+P(y?mir(h):skew(h),COL[k]),170,hz),big:1,opts:[{h:'بله',ok:y},{h:'خیر',ok:!y}],hint:HT[1]}};
+/* ---------- clocks ---------- */
+const clk=(h,m,w=150,id='')=>{let n='',t='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;n+=`<text x="${(50+33*Math.sin(a)).toFixed(1)}" y="${(53-33*Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#1f2d5c">${fa(i)}</text>`}
+ for(let i=0;i<60;i++){const a=i*Math.PI/30,s=Math.sin(a),c=Math.cos(a),l=i%5?1.5:3.5;t+=`<line x1="${50+43.5*s}" y1="${50-43.5*c}" x2="${50+(43.5-l)*s}" y2="${50-(43.5-l)*c}" stroke="#bf5b04" stroke-width="${i%5?.6:1.4}"/>`}
+ return`<svg ${id?'id="ck"':''} viewBox="0 0 100 100" width="${w}" height="${w}"><circle cx="50" cy="50" r="49" fill="url(#bz)"/><circle cx="50" cy="50" r="45" fill="url(#rf)" stroke="#bf5b04" stroke-width="1"/>${t}${n}<line id="${id}h" x1="50" y1="50" x2="50" y2="33" stroke="#1c7ed6" stroke-width="5.5" stroke-linecap="round" transform="rotate(${(h%12+m/60)*30} 50 50)"/><line id="${id}m" x1="50" y1="50" x2="50" y2="22" stroke="#e03131" stroke-width="3" stroke-linecap="round" transform="rotate(${m*6} 50 50)"/><circle cx="50" cy="50" r="4" fill="#ffd54f" stroke="#333" stroke-width="1.2"/></svg>`};
+const tm=h=>`<b class="t">${fa(h)}:${fa(30)}</b>`;
+const hrs=()=>[...Array(12).keys()].map(x=>x+1);
+const opts4=h=>{const a=[h,h%12+1,(h+10)%12+1];a.push(pick(hrs().filter(x=>!a.includes(x))));return sh(a)};
+const HINT='عقربه‌ی بزرگ روی ۶ است، یعنی نیم‌ساعت گذشته. عقربه‌ی کوچک بین دو عدد است؛ عدد کوچک‌تر ساعت را نشان می‌دهد.';
+const cA=()=>{const h=pick(hrs());return{q:'ساعت چند است؟',show:clk(h,30,210),opts:opts4(h).map(x=>({h:tm(x),ok:x==h})),hint:HINT}};
+const ACT=[['🏫','به مدرسه می‌روم.',7],['🍽️','ناهار می‌خورم.',1],['⚽','بازی می‌کنم.',4],['📖','کتاب می‌خوانم.',8]];
+const cD=()=>{const[e,p,h]=pick(ACT);return{q:`${e} ساعت ${fa(h)} و نیم ${p}`,show:'<div style="font-size:20px">کدام ساعت درست است؟</div>',opts:opts4(h).map(x=>({h:clk(x,30,110),ok:x==h})),hint:`ساعت ${fa(h)} و نیم یعنی عقربه‌ی بزرگ روی ۶ و عقربه‌ی کوچک بین ${fa(h)} و ${fa(h%12+1)}.`}};
+/* ---------- engine ---------- */
+let locked=false;
+const CH=['🦉','🐯','🦊','🐼'],SAY=['تو می‌توانی!','با دقت نگاه کن.','عالی پیش می‌روی!','فکر کن و انتخاب کن.','ماجراجوی باهوش!'];
+const G=()=>`<div class="gd"><span class="guide" style="font-size:52px">${CH[qi%4]}</span><span class="bub">${pick(SAY)}</span></div>`;
+function right(){locked=true;if(!tries)score++;$('#st').textContent='⭐'+fa(score);document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+ $('#fb').innerHTML='<div class="ok">🎉 آفرین! پاسخ درست است.</div><button class="btn g" id="nx">'+(qi==qs.length-1?'پایان مأموریت':'سؤال بعدی')+'</button>';$('#nx').onclick=()=>{qi++;next()};sndOk();boom()}
+function wrong(h){tries++;sndBad();$('#fb').innerHTML=`<div class="hint">🤔 دوباره امتحان کن! ${h}</div>`}
+function choice(q){locked=false;$('#main').innerHTML=`<div class="card">${G()}<h2>${q.q}</h2>${q.show?`<div class="show">${q.show}</div>`:''}<div class="opts ${q.big?'big':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.h}</button>`).join('')}</div><div id="fb"></div></div>`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;if(q.opts[b.dataset.i].ok){b.classList.add('good');right()}else{b.classList.add('bad');b.disabled=true;wrong(q.hint)}})}
+function sC(hz){locked=false;const R=hz?6:5,N=hz?5:6,I=(r,c)=>r*N+c,mi=i=>{const r=i/N|0,c=i%N;return hz?I(R-1-r,c):I(r,N-1-c)},gv=i=>hz?(i/N|0)<3:i%N>=3;
+ const on=new Set(),cc=pick(['#ff6b9d','#4dabf7','#fab005','#51cf66','#9775fa']);
+ while(on.size<8)on.add(hz?I(Math.random()*3|0,Math.random()*N|0):I(Math.random()*R|0,3+(Math.random()*3|0)));
+ const want=new Set([...on].map(mi)),me=new Set();let g='';
+ for(let i=0;i<R*N;i++){const r=i/N|0,c=i%N;g+=`<div data-i="${i}" class="${on.has(i)?'on':''} ${(r+c)%2?'':'k'} ${hz?(r==2?'axh':''):(c==2?'axv':'')}"></div>`}
+ $('#main').innerHTML=`<div class="card">${G()}<h2>${hz?'نیمه‌ی پایین شکل را کامل کن':'نیمه‌ی سمت چپ شکل را کامل کن'}</h2><div>خانه‌های ${hz?'زیر':'سمت چپ'} خط قرمز را رنگ کن تا شکل قرینه شود.</div><div class="grid" style="--cc:${cc};grid-template-columns:repeat(${N},1fr);width:min(${N*58}px,92%)">${g}</div><button class="btn b" id="chk">بررسی</button><div id="fb"></div></div>`;
+ document.querySelectorAll('.grid div:not(.on)').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;if(locked||gv(i))return;me.has(i)?me.delete(i):me.add(i);d.classList.toggle('me')});
+ $('#chk').onclick=()=>{if(locked)return;if(me.size==want.size&&[...want].every(i=>me.has(i))){$('#chk').disabled=true;right()}else wrong('هر خانه‌ی رنگی را با خانه‌ی روبه‌روی خط قرمز مقایسه کن؛ فاصله‌شان از خط باید برابر باشد.')}}
+function cB(){locked=false;const hs=sh(hrs()).slice(0,3),cs=sh(hs);let sel=null,left=3;
+ $('#main').innerHTML=`<div class="card">${G()}<h2>هر ساعت را به زمان درستش وصل کن</h2><div>اول یک ساعت و بعد زمان درستش را لمس کن.</div><div class="match"><div>${hs.map(h=>`<button class="opt m" data-k="c${h}">${clk(h,30,110)}</button>`).join('')}</div><div>${cs.map(h=>`<button class="opt m" data-k="d${h}">${tm(h)}</button>`).join('')}</div></div><div id="fb"></div></div>`;
+ document.querySelectorAll('.m').forEach(b=>b.onclick=()=>{if(locked)return;if(!sel||sel[0]==b.dataset.k[0]){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+  if(sel.dataset.k.slice(1)==b.dataset.k.slice(1)){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('good');x.disabled=true});sel=null;if(!--left)right();else{$('#fb').innerHTML='<div class="ok">درست شد! ✅</div>';sndOk()}}
+  else{sel.classList.remove('sel');sel=null;wrong('عقربه‌ی بزرگ روی ۶ است و عقربه‌ی کوچک بین دو عدد قرار دارد. دوباره نگاه کن.')}})}
+function cC(){locked=false;const h=1+Math.random()*11|0;let ha=0,ma=0,cur=null;
+ $('#main').innerHTML=`<div class="card">${G()}<h2>ساعت ${fa(h)} و نیم را نشان بده.</h2><div>نزدیک مرکز را بکشی، عقربه‌ی کوچک حرکت می‌کند؛ دورتر را بکشی، عقربه‌ی بزرگ.</div>${clk(0,0,300,'x')}<br><button class="btn b" id="chk">بررسی</button><div id="fb"></div></div>`;
+ const sv=$('#ck'),ap=()=>{$('#xh').setAttribute('transform',`rotate(${ha} 50 50)`);$('#xm').setAttribute('transform',`rotate(${ma} 50 50)`)};
+ const ang=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return[(Math.atan2(x,-y)*180/Math.PI+360)%360,Math.hypot(x,y)/(r.width/2)*50]};
+ sv.onpointerdown=e=>{if(locked)return;e.preventDefault();sv.setPointerCapture(e.pointerId);cur=ang(e)[1]<26?'h':'m';sv.onpointermove(e)};
+ sv.onpointermove=e=>{if(!cur||locked)return;const a=ang(e)[0];if(cur=='h')ha=Math.round(a/15)%24*15;else ma=Math.round(a/30)%12*30;ap()};
+ sv.onpointerup=sv.onpointercancel=()=>cur=null;
+ $('#chk').onclick=()=>{if(locked)return;if(ma!=180)wrong('برای نیم‌ساعت، عقربه‌ی بزرگ باید دقیقاً روی ۶ باشد.');else if(ha!=h*30+15)wrong(`عقربه‌ی کوچک باید بین ${fa(h)} و ${fa(h%12+1)} باشد، نه روی عدد.`);else{$('#chk').disabled=true;right()}}}
+const W=f=>()=>choice(f());
+const MS={sym:{t:'راز نیمه‌ی گمشده',g:[W(()=>sA(0)),W(()=>sA(0)),W(()=>sA(1)),W(()=>sA(1)),W(()=>sB(0)),W(()=>sB(1)),()=>sC(0),()=>sC(0),()=>sC(1),()=>sC(1),W(sD),W(sD)]},
+ clk:{t:'ماجرای ساعت‌های بازیگوش',g:[W(cA),W(cA),W(cA),W(cA),cB,cB,cC,cC,W(cD),W(cD)]}};
+function start(k){M=k;qs=sh(MS[k].g);qi=0;score=0;$('#top').style.display='flex';$('#st').textContent='⭐۰';next()}
+function next(){tries=0;if(qi>=qs.length)return end();$('#pb').style.width=qi*100/qs.length+'%';$('#pt').textContent=fa(qi+1)+' از '+fa(qs.length);qs[qi]()}
+function end(){done[M]=score;$('#top').style.display='none';boom();sndOk();
+ const msg=score>=qs.length*.85?'عالی بود! تو ریاضی‌دان ماهری هستی.':score>=qs.length*.55?'آفرین! خیلی خوب بود.':'تلاش خوبی بود! با تمرین بهتر هم می‌شوی.';
+ $('#main').innerHTML=`<div class="card"><div class="guide">🏆</div><h2>مأموریت «${MS[M].t}» تمام شد</h2><div class="stars">${'⭐'.repeat(score)}${'☆'.repeat(qs.length-score)}</div><h2>امتیاز تو: ${fa(score)} از ${fa(qs.length)}</h2><p>${msg}</p><button class="btn g" onclick="start('${M}')">دوباره بازی کن</button><button class="btn b" onclick="menu()">بازگشت به مأموریت‌ها</button></div>`}
+function menu(){$('#top').style.display='none';const both=done.sym!==undefined&&done.clk!==undefined;
+ $('#main').innerHTML=`<div class="card"><h1>مأموریت خود را انتخاب کن</h1><div class="missions"><button class="mission m1" onclick="start('sym')"><span class="e">🦋</span><b>راز نیمه‌ی گمشده</b><small>تقارن${done.sym!==undefined?' — ⭐'+fa(done.sym)+' از '+fa(MS.sym.g.length):''}</small></button><button class="mission m2" onclick="start('clk')"><span class="e">⏰</span><b>ماجرای ساعت‌های بازیگوش</b><small>خواندن ساعت (نیم‌ساعت)${done.clk!==undefined?' — ⭐'+fa(done.clk)+' از '+fa(MS.clk.g.length):''}</small></button></div>${both?'<button class="btn g" onclick="fin()">🎉 پایان ماجراجویی</button>':'<div>هر دو مأموریت را انجام بده تا جشن پایانی باز شود.</div>'}<br><button class="btn b" onclick="home()">شروع دوباره از اول</button></div>`}
+function fin(){boom();sndOk();setTimeout(boom,900);$('#main').innerHTML=`<div class="card"><div class="guide">🎓</div><h1>${name?name+'، ':''}تبریک!</h1><div class="stars">⭐ ${fa(done.sym+done.clk)} از ${fa(MS.sym.g.length+MS.clk.g.length)}</div><h2>آفرین ریاضی‌دان کوچک!<br>تو در تقارن و خواندن ساعت پیشرفت کردی.</h2><button class="btn b" onclick="menu()">بازگشت به مأموریت‌ها</button><button class="btn" onclick="home()">بازی از اول</button></div>`}
+function home(){done={};$('#top').style.display='none';$('#main').innerHTML=`<div class="card"><div class="guide">🦉</div><h1>ماجراجویی در سرزمین ریاضی</h1><div class="teacher">آموزگار: مرضیه ارمغانی — کلاس دوم ۲</div><p>نام خودت را بنویس:</p><input id="nm" maxlength="24" placeholder="نام و نام خانوادگی" value="${name}"><br><button class="btn" id="go">شروع ماجراجویی</button></div>`;
+ $('#go').onclick=()=>{name=$('#nm').value.trim();tone(1,.01);menu()}}
+home();
+</script></body></html>
